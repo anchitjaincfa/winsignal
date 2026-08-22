@@ -25,6 +25,7 @@ export interface Category {
 
 export interface Freshness {
   curatedOn: string;
+  officialUrlCheckedOn: string;
   state: FreshnessState;
   note: string;
 }
@@ -41,6 +42,8 @@ export interface SafetyProfile {
   summary: string;
   disclosure: string;
 }
+
+export type Tool = UtilityTool;
 
 export interface UtilityTool {
   slug: string;
