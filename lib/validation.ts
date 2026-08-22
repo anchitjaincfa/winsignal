@@ -32,7 +32,7 @@ export function validateCatalog(
     if (!isSafeOfficialUrl(tool.officialUrl)) errors.push(`${prefix} has an unapproved official URL`);
     if (!tool.comparisonIds.length) errors.push(`${prefix} needs at least one comparison ID`);
     for (const id of tool.comparisonIds) {
-      if (!isAllowedComparisonId(id)) errors.push(` has an unapproved comparison ID: `);
+      if (!isAllowedComparisonId(id)) errors.push(prefix + " has an unapproved comparison ID: " + id);
       if (knownComparisonIds.has(id)) errors.push(prefix + " duplicates comparison ID: " + id);
       knownComparisonIds.add(id);
     }
