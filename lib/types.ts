@@ -14,7 +14,9 @@ export type CategoryId =
 export type LicenseKind = "open-source" | "freeware" | "commercial" | "freemium" | "source-available";
 export type FreshnessState = "initial-curation" | "verified" | "needs-review";
 
-export type CategoryAccent = "amber" | "blue" | "cyan" | "emerald" | "fuchsia" | "indigo" | "lime" | "orange" | "rose" | "teal" | "violet";\n\nexport interface Category {
+export type CategoryAccent = "amber" | "blue" | "cyan" | "emerald" | "fuchsia" | "indigo" | "lime" | "orange" | "rose" | "teal" | "violet";
+
+export interface Category {
   id: CategoryId;
   label: string;
   description: string;
