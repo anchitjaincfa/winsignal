@@ -51,7 +51,7 @@ export function validateCatalog(
       tool.editorial.reviewScope !== "initial-metadata-only" ||
       !isoDatePattern.test(tool.editorial.nextReviewOn)
     ) {
-      errors.push(` has incomplete editorial status`);
+      errors.push(`${prefix} has incomplete editorial status`);
     }
   }
 
