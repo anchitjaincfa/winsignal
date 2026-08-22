@@ -29,6 +29,13 @@ export interface Freshness {
   note: string;
 }
 
+export interface EditorialStatus {
+  reviewer: string;
+  sourceType: "official-publisher-route";
+  reviewScope: "initial-metadata-only";
+  nextReviewOn: string;
+}
+
 export interface SafetyProfile {
   level: "low" | "moderate" | "elevated";
   summary: string;
@@ -51,6 +58,7 @@ export interface UtilityTool {
   alternatives: string[];
   safety: SafetyProfile;
   freshness: Freshness;
+  editorial: EditorialStatus;
 }
 
 export interface WeeklyIssue {
