@@ -1,0 +1,4 @@
+import type { MetadataRoute } from "next";
+import { catalogIssues, catalogTools } from "@/app/data";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "https://winsignal.vercel.app";
+export default function sitemap(): MetadataRoute.Sitemap { const staticRoutes = ["", "/explore", "/compare", "/issues", "/about", "/policy", "/submit"]; return [...staticRoutes.map((path) => ({ url: `${base}${path}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: path === "" ? 1 : .7 })), ...catalogTools.map((tool) => ({ url: `${base}/tools/${encodeURIComponent(tool.slug)}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: .8 })), ...catalogIssues.map((issue) => ({ url: `${base}/issues/${encodeURIComponent(issue.id)}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: .6 }))]; }

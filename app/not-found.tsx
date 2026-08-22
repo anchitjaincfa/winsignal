@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <section className="container issue-detail"><p className="eyebrow">404 / Signal lost</p><h1>This page is off the <em>map.</em></h1><p className="issue-detail-summary">The utility or journal entry may have moved, changed, or not exist yet.</p><Link className="button" href="/explore">Explore utilities <span aria-hidden="true">→</span></Link></section>; }
