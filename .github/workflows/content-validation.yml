@@ -1,0 +1,61 @@
+name: Content validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/content-validation.yml'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/content-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy-structure:
+    name: Required policy structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify required documents and policy metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            docs/EDITORIAL_POLICY.md
+            docs/PRIVACY_AND_ANALYTICS.md
+            docs/DATA_REVIEW_CHECKLIST.md
+            docs/LAUNCH_QA_AND_RELEASE_GATES.md
+            docs/PRODUCT_ROADMAP.md
+          )
+          for file in "${required[@]}"; do
+            test -s "$file"
+            grep -q '^# ' "$file"
+          done
+          grep -q '^| Version |' docs/EDITORIAL_POLICY.md
+          grep -q '^| Effective date |' docs/EDITORIAL_POLICY.md
+          grep -q '^## Corrections and appeals' docs/EDITORIAL_POLICY.md
+          grep -q '^## Consent and choices' docs/PRIVACY_AND_ANALYTICS.md
+          grep -q '^## Hard launch blockers' docs/LAUNCH_QA_AND_RELEASE_GATES.md
+
+  links:
+    name: Markdown links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --exclude-mail README.md docs
+          fail: true
+          jobSummary: true
