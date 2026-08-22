@@ -16,6 +16,7 @@ export function validateCatalog(
   const errors: string[] = [];
   const knownCategories = new Set(categories.map((category) => category.id));
   const knownSlugs = new Set<string>();
+  const knownComparisonIds = new Set<string>();
   const knownIssueIds = new Set<string>();
   const knownIssueNumbers = new Set<number>();
 
@@ -31,7 +32,9 @@ export function validateCatalog(
     if (!isSafeOfficialUrl(tool.officialUrl)) errors.push(`${prefix} has an unapproved official URL`);
     if (!tool.comparisonIds.length) errors.push(`${prefix} needs at least one comparison ID`);
     for (const id of tool.comparisonIds) {
-      if (!isAllowedComparisonId(id)) errors.push(`${prefix} has an unapproved comparison ID: ${id}`);
+      if (!isAllowedComparisonId(id)) errors.push(` has an unapproved comparison ID: `);
+      if (knownComparisonIds.has(id)) errors.push(prefix + " duplicates comparison ID: " + id);
+      knownComparisonIds.add(id);
     }
     if (!tool.categories.length || tool.categories.some((category) => !knownCategories.has(category))) {
       errors.push(`${prefix} has an unknown or empty category list`);
@@ -42,7 +45,7 @@ export function validateCatalog(
     if (!tool.safety.summary.trim() || !tool.safety.disclosure.trim()) {
       errors.push(`${prefix} has incomplete safety disclosure`);
     }
-    if (!isoDatePattern.test(tool.freshness.curatedOn) || !tool.freshness.note.trim()) {
+    if (!isoDatePattern.test(tool.freshness.curatedOn) || !isoDatePattern.test(tool.freshness.officialUrlCheckedOn) || !tool.freshness.note.trim()) {
       errors.push(`${prefix} has incomplete freshness information`);
     }
     if (
