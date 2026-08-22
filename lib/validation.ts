@@ -45,6 +45,14 @@ export function validateCatalog(
     if (!isoDatePattern.test(tool.freshness.curatedOn) || !tool.freshness.note.trim()) {
       errors.push(`${prefix} has incomplete freshness information`);
     }
+    if (
+      !tool.editorial.reviewer.trim() ||
+      tool.editorial.sourceType !== "official-publisher-route" ||
+      tool.editorial.reviewScope !== "initial-metadata-only" ||
+      !isoDatePattern.test(tool.editorial.nextReviewOn)
+    ) {
+      errors.push(` has incomplete editorial status`);
+    }
   }
 
   for (const issue of candidateIssues) {
