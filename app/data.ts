@@ -3,7 +3,7 @@ import type { UtilityTool as Tool, WeeklyIssue as Issue } from "@/lib/types";
 export type ToolView = { id: string; slug: string; name: string; category: string; tagline: string; description: string; trustScore: number; pricing: string; license: string; platforms: string[]; updated: string; website?: string; install?: string; features: string[]; cautions: string[]; openSource: boolean; };
 export type IssueView = { id: string; title: string; summary: string; severity: "low" | "medium" | "high" | "critical"; status: string; toolName: string; toolSlug?: string; updated: string; };
 type LooseRecord = Record<string, unknown>;
-const categoryLookup = new Map(categories.map((category) => [category.id, category.label]));
+const categoryLookup: Map<string, string> = new Map(categories.map((category): [string, string] => [category.id, category.label]));
 function record(value: unknown): LooseRecord { return value && typeof value === "object" ? value as LooseRecord : {}; }
 function firstText(...values: unknown[]): string { for (const value of values) { if (typeof value === "string" && value.trim()) return value.trim(); if (typeof value === "number") return String(value); } return ""; }
 function textList(value: unknown): string[] { if (Array.isArray(value)) return value.map((item) => firstText(item, record(item).name, record(item).title)).filter(Boolean); return typeof value === "string" ? value.split(/[,|]/).map((item) => item.trim()).filter(Boolean) : []; }
