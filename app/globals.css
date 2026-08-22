@@ -185,3 +185,5 @@ tbody th{color:#53657a;font-family:var(--sans);font-weight:700}
   .hero{padding:72px 0;background:linear-gradient(160deg,#b9d9eb,#f7f9fb 72%)}
   .signal-panel{box-shadow:7px 7px 0 rgba(29,79,145,.16)}
 }
+
+.footer-affiliation{max-width:390px!important;color:#b9d9eb!important;font-family:var(--sans)!important;font-size:10px!important;line-height:1.45}
